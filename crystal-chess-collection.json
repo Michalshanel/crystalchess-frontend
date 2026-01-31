@@ -1,0 +1,1276 @@
+{
+  "info": {
+    "name": "CrystalChess Backend API - Complete Collection",
+    "description": "Complete API collection for CrystalChess Tournament Management System with all 80+ endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "playerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "organizerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "participantId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bookingId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register Player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('playerToken', jsonData.data.tokens.accessToken);",
+                  "    pm.collectionVariables.set('userId', jsonData.data.user.userId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"player@example.com\",\n  \"password\": \"Player@123\",\n  \"fullName\": \"John Doe\",\n  \"phone\": \"9876543210\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register/player"
+          }
+        },
+        {
+          "name": "Register Organizer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('organizerToken', jsonData.data.tokens.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"organizer@example.com\",\n  \"password\": \"Organizer@123\",\n  \"fullName\": \"Tournament Organizer\",\n  \"phone\": \"9876543211\",\n  \"organizationName\": \"Chess Academy\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register/organizer"
+          }
+        },
+        {
+          "name": "Login Player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('playerToken', jsonData.data.tokens.accessToken);",
+                  "    pm.collectionVariables.set('userId', jsonData.data.user.userId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"player@example.com\",\n  \"password\": \"Player@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Organizer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('organizerToken', jsonData.data.tokens.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"organizer@example.com\",\n  \"password\": \"Organizer@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('adminToken', jsonData.data.tokens.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@crystalchess.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"your-verification-token-from-email\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/verify-email"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"player@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/forgot-password"
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"your-reset-token-from-email\",\n  \"password\": \"NewPassword@123\",\n  \"confirmPassword\": \"NewPassword@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/reset-password"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Player@123\",\n  \"newPassword\": \"NewPlayer@123\",\n  \"confirmPassword\": \"NewPlayer@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/change-password"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Resend Verification",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"player@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/resend-verification"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"your-refresh-token\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/refresh-token"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Users",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/users/profile"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe Updated\",\n  \"phone\": \"9876543299\"\n}"
+            },
+            "url": "{{baseUrl}}/users/profile"
+          }
+        },
+        {
+          "name": "Upload Profile Picture",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profilePicture",
+                  "type": "file",
+                  "src": "/path/to/your/image.jpg"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/users/profile/picture"
+          }
+        },
+        {
+          "name": "Get User Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/users/statistics"
+          }
+        },
+        {
+          "name": "Get User By ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Participants",
+      "item": [
+        {
+          "name": "Create Participant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('participantId', jsonData.data.participantId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Chess Kid\",\n  \"dateOfBirth\": \"2014-05-15\",\n  \"gender\": \"MALE\",\n  \"contactNumber\": \"9876543210\",\n  \"email\": \"kid@example.com\",\n  \"fideId\": \"12345678\"\n}"
+            },
+            "url": "{{baseUrl}}/participants"
+          }
+        },
+        {
+          "name": "Get All Participants",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/participants"
+          }
+        },
+        {
+          "name": "Get Participant By ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/participants/{{participantId}}"
+          }
+        },
+        {
+          "name": "Update Participant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Chess Kid Updated\",\n  \"contactNumber\": \"9876543211\"\n}"
+            },
+            "url": "{{baseUrl}}/participants/{{participantId}}"
+          }
+        },
+        {
+          "name": "Upload Passport Photo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/passport-photo.jpg"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/participants/{{participantId}}/documents/passportPhoto"
+          }
+        },
+        {
+          "name": "Upload Birth Certificate",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/birth-certificate.pdf"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/participants/{{participantId}}/documents/birthCertificate"
+          }
+        },
+        {
+          "name": "Upload Aadhar Card",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/aadhar.pdf"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/participants/{{participantId}}/documents/aadharCard"
+          }
+        },
+        {
+          "name": "Get Participant Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/participants/{{participantId}}/bookings"
+          }
+        },
+        {
+          "name": "Delete Participant",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/participants/{{participantId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Events (Public)",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Featured Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/featured?limit=5"
+          }
+        },
+        {
+          "name": "Get Event By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Search Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events?search=chess&eventStatus=UPCOMING&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Filter Events by Type",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events?eventType=STATE_LEVEL&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Filter Online Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events?isOnline=true&page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Events (Organizer)",
+      "item": [
+        {
+          "name": "Create Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('eventId', jsonData.data.eventId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{organizerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventName\": \"State Chess Championship 2025\",\n  \"description\": \"Annual state level chess tournament for all age groups\",\n  \"eventDates\": [\"2025-07-15\", \"2025-07-16\"],\n  \"eventStartTime\": \"09:00\",\n  \"eventEndTime\": \"18:00\",\n  \"location\": \"City Sports Complex, Bangalore\",\n  \"venueAddress\": \"123 Main Street, Koramangala, Bangalore - 560034\",\n  \"googleMapLink\": \"https://maps.google.com/?q=City+Sports+Complex+Bangalore\",\n  \"entryFee\": 500,\n  \"prize\": \"Winner: Rs 10,000 | Runner-up: Rs 5,000 | 3rd Place: Rs 2,500\",\n  \"maxCapacity\": 100,\n  \"rulesText\": \"Standard FIDE rules apply. Players must arrive 30 minutes before start time.\",\n  \"eventType\": \"STATE_LEVEL\",\n  \"isOnline\": false,\n  \"categories\": [1, 2, 3]\n}"
+            },
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        {
+          "name": "Get My Events",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{organizerToken}}"}],
+            "url": "{{baseUrl}}/events/my-events?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{organizerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventName\": \"State Chess Championship 2025 - Updated\",\n  \"maxCapacity\": 120,\n  \"prize\": \"Winner: Rs 15,000 | Runner-up: Rs 7,500\"\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Upload Event Image",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{organizerToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "eventImage",
+                  "type": "file",
+                  "src": "/path/to/tournament-poster.jpg"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/image"
+          }
+        },
+        {
+          "name": "Upload Rules PDF",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{organizerToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "rulesPdf",
+                  "type": "file",
+                  "src": "/path/to/tournament-rules.pdf"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/rules"
+          }
+        },
+        {
+          "name": "Create Edit Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{organizerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Please delete this event as the venue is no longer available due to unforeseen circumstances.\"\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/edit-request"
+          }
+        },
+        {
+          "name": "Get My Edit Requests",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{organizerToken}}"}],
+            "url": "{{baseUrl}}/events/edit-requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('bookingId', jsonData.data.bookingId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"participants\": [\n    {\n      \"participantId\": 1,\n      \"categoryCode\": \"U10\"\n    },\n    {\n      \"participantId\": 2,\n      \"categoryCode\": \"U12\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/bookings?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Booking By ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Filter Bookings by Status",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/bookings?bookingStatus=CONFIRMED&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Filter Bookings by Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/bookings?paymentStatus=PAID&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Unable to attend due to personal reasons. Please process refund.\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Payments",
+      "item": [
+        {
+          "name": "Create Razorpay Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/payments/create-order"
+          }
+        },
+        {
+          "name": "Verify Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razorpayOrderId\": \"order_123456789\",\n  \"razorpayPaymentId\": \"pay_987654321\",\n  \"razorpaySignature\": \"signature_hash_from_razorpay\"\n}"
+            },
+            "url": "{{baseUrl}}/payments/verify"
+          }
+        },
+        {
+          "name": "Record Offline Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{playerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"transactionReference\": \"CASH-20250615-001\",\n  \"paymentMode\": \"Cash\",\n  \"notes\": \"Payment received at venue\"\n}"
+            },
+            "url": "{{baseUrl}}/payments/offline"
+          }
+        },
+        {
+          "name": "Get Payment Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{playerToken}}"}],
+            "url": "{{baseUrl}}/payments/booking/{{bookingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Enrollments",
+      "item": [
+        {
+          "name": "Submit Enrollment (Public)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"className\": \"Beginner Chess Course\",\n  \"studentName\": \"Alex Kumar\",\n  \"studentEmail\": \"alex@example.com\",\n  \"studentPhone\": \"9876543210\",\n  \"studentAge\": 8,\n  \"parentName\": \"Rajesh Kumar\",\n  \"parentPhone\": \"9876543211\",\n  \"parentEmail\": \"rajesh@example.com\",\n  \"preferredSchedule\": \"EVENING\",\n  \"preferredDays\": \"Monday, Wednesday, Friday\",\n  \"address\": \"123 Main Street\",\n  \"city\": \"Bangalore\",\n  \"state\": \"Karnataka\",\n  \"pincode\": \"560001\",\n  \"previousExperience\": \"NONE\",\n  \"message\": \"My child is very interested in learning chess and has shown great enthusiasm.\"\n}"
+            },
+            "url": "{{baseUrl}}/enrollments"
+          }
+        },
+        {
+          "name": "Get All Enrollments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/enrollments?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Pending Enrollments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/enrollments?enrollmentStatus=PENDING&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Enrollment By ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/enrollments/1"
+          }
+        },
+        {
+          "name": "Approve Enrollment (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enrollmentStatus\": \"APPROVED\",\n  \"notes\": \"Student admitted to beginner batch starting July 1st\"\n}"
+            },
+            "url": "{{baseUrl}}/enrollments/1"
+          }
+        },
+        {
+          "name": "Reject Enrollment (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enrollmentStatus\": \"REJECTED\",\n  \"rejectionReason\": \"Age requirement not met. Minimum age is 5 years.\",\n  \"notes\": \"Please reapply when student turns 5\"\n}"
+            },
+            "url": "{{baseUrl}}/enrollments/1"
+          }
+        },
+        {
+          "name": "Delete Enrollment (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/enrollments/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Notifications & Flash News",
+      "item": [
+        {
+          "name": "Get Active Flash News (Public)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications/flash-news/active"
+          }
+        },
+        {
+          "name": "Create Flash News (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"🎉 Registration open for State Championship 2025! Early bird discount till June 30th.\"\n}"
+            },
+            "url": "{{baseUrl}}/notifications/flash-news"
+          }
+        },
+        {
+          "name": "Get All Flash News (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/notifications/flash-news"
+          }
+        },
+        {
+          "name": "Update Flash News (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"🎉 Registration extended! State Championship 2025 - Discount till July 15th.\"\n}"
+            },
+            "url": "{{baseUrl}}/notifications/flash-news/1"
+          }
+        },
+        {
+          "name": "Toggle Flash News Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/notifications/flash-news/1/toggle"
+          }
+        },
+        {
+          "name": "Delete Flash News (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/notifications/flash-news/1"
+          }
+        },
+        {
+          "name": "Get Email Templates (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/notifications/email-templates"
+          }
+        },
+        {
+          "name": "Create Email Template (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateName\": \"EVENT_REMINDER\",\n  \"subject\": \"Reminder: Your tournament starts tomorrow!\",\n  \"body\": \"<h2>Hello {{userName}},</h2><p>This is a reminder that your registered tournament <strong>{{eventName}}</strong> starts tomorrow at {{eventTime}}.</p><p>Location: {{eventLocation}}</p><p>Good luck!</p>\",\n  \"variables\": \"[\\\"userName\\\", \\\"eventName\\\", \\\"eventTime\\\", \\\"eventLocation\\\"]\"\n}"
+            },
+            "url": "{{baseUrl}}/notifications/email-templates"
+          }
+        },
+        {
+          "name": "Update Email Template (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Important Reminder: Tournament Tomorrow!\",\n  \"body\": \"<h2>Dear {{userName}},</h2><p>Your tournament <strong>{{eventName}}</strong> is scheduled for tomorrow.</p><p>Time: {{eventTime}}</p><p>Venue: {{eventLocation}}</p><p>Please arrive 30 minutes early. Best wishes!</p>\"\n}"
+            },
+            "url": "{{baseUrl}}/notifications/email-templates/1"
+          }
+        },
+        {
+          "name": "Delete Email Template (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/notifications/email-templates/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Admin - Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Admin - User Management",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Get Players Only",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users?userType=PLAYER&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Get Pending Organizers",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users?userType=ORGANIZER&organizerApproved=false&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Search Users",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users?search=john&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create User (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"NewUser@123\",\n  \"fullName\": \"New User\",\n  \"phone\": \"9876543212\",\n  \"userType\": \"PLAYER\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Create Organizer (Admin - Auto Approved)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"neworganizer@example.com\",\n  \"password\": \"Organizer@123\",\n  \"fullName\": \"New Organizer\",\n  \"phone\": \"9876543213\",\n  \"userType\": \"ORGANIZER\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Update User Status - Suspend",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userStatus\": \"SUSPENDED\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/2/status"
+          }
+        },
+        {
+          "name": "Update User Status - Activate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userStatus\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/2/status"
+          }
+        },
+        {
+          "name": "Approve Organizer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": true\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/3/approve-organizer"
+          }
+        },
+        {
+          "name": "Reject Organizer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": false,\n  \"rejectionReason\": \"Unable to verify organization credentials. Please provide valid registration documents.\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/3/approve-organizer"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users/5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Admin - Event Management",
+      "item": [
+        {
+          "name": "Get All Events (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/events?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Get Featured Events (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/events?isFeatured=true&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Search Events (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/events?search=chess&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Set Event as Featured",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isFeatured\": true\n}"
+            },
+            "url": "{{baseUrl}}/admin/events/1/featured"
+          }
+        },
+        {
+          "name": "Remove Event from Featured",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isFeatured\": false\n}"
+            },
+            "url": "{{baseUrl}}/admin/events/1/featured"
+          }
+        },
+        {
+          "name": "Delete Event (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/events/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. Admin - Edit Requests",
+      "item": [
+        {
+          "name": "Get All Edit Requests",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/edit-requests?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Get Pending Edit Requests",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/edit-requests?status=PENDING&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Approve Edit Request (Delete Event)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/edit-requests/1"
+          }
+        },
+        {
+          "name": "Reject Edit Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REJECTED\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/edit-requests/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. Admin - Participants & Audit",
+      "item": [
+        {
+          "name": "Get Participant Details (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/participants/1"
+          }
+        },
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/audit-logs?page=1&limit=50"
+          }
+        },
+        {
+          "name": "Get Audit Logs - User Actions Only",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/audit-logs?entityType=USER&page=1&limit=50"
+          }
+        },
+        {
+          "name": "Get Audit Logs - Event Actions Only",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/audit-logs?entityType=EVENT&page=1&limit=50"
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/health"
+          }
+        }
+      ]
+    }
+  ]
+}
